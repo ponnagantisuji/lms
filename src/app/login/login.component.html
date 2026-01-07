@@ -1,0 +1,32 @@
+<section class="login-shell">
+  <form class="login-card" [formGroup]="form" (ngSubmit)="handleSubmit()">
+    <header>
+      <h1>Welcome back</h1>
+      <p>Sign in to access the LMS dashboard.</p>
+    </header>
+
+    <label>
+      <span>Email</span>
+      <input type="email" formControlName="email" placeholder="you@example.com" required />
+      <small *ngIf="form.controls.email.invalid && (form.controls.email.dirty || submitted())">Enter a valid email.</small>
+    </label>
+
+    <label>
+      <span>Password</span>
+      <input type="password" formControlName="password" placeholder="•••••••" required />
+      <small *ngIf="form.controls.password.invalid && (form.controls.password.dirty || submitted())">Password must be at least 6 characters.</small>
+    </label>
+
+    <label class="remember">
+      <input type="checkbox" formControlName="rememberMe" />
+      <span>Remember me</span>
+    </label>
+
+    <div *ngIf="loginMessage()" class="login-message" [class.success]="loginSuccess()" [class.error]="!loginSuccess()">
+      {{ loginMessage() }}
+    </div>
+
+    <button type="submit" [disabled]="form.invalid">Sign in</button>
+  </form>
+</section>
+
